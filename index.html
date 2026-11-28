@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Circuitos - 2.º ESO</title>
+    <style>
+        /* Reset y fuentes del sistema 100% offline */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: ui-rounded, "Segoe UI", Roboto, system-ui, sans-serif;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Cabecera */
+        header {
+            background-color: #0f172a;
+            border-bottom: 1px solid #1e293b;
+            padding: 0.75rem 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 80rem;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background-color: #f59e0b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #020617;
+            font-weight: 700;
+            font-size: 1.25rem;
+            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.3);
+        }
+
+        .brand-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.025em;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 640px) {
+            .brand-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        .brand-subtitle {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .header-actions {
+                gap: 0.75rem;
+            }
+        }
+
+        /* Botones estilo juego arcade educativo */
+        .btn-game {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-game:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-game:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-sound {
+            padding: 0.625rem;
+            border-radius: 0.75rem;
+            background-color: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+            font-size: 1rem;
+            transition: background-color 0.15s;
+        }
+
+        .btn-sound:hover {
+            background-color: #334155;
+        }
+
+        .btn-challenge-header {
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            background-color: #f59e0b;
+            color: #020617;
+            font-weight: 700;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-challenge-header:hover {
+            background-color: #fbbf24;
+        }
+
+        /* Layout Principal */
+        main {
+            flex: 1;
+            max-width: 80rem;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0.75rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            main {
+                padding: 1.25rem;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            main {
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+            }
+            .col-left {
+                grid-column: span 8 / span 8;
+            }
+            .col-right {
+                grid-column: span 4 / span 4;
+            }
+        }
+
+        .col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Barra de controles superiores */
+        .top-controls {
+            background-color: rgba(30, 41, 59, 0.9);
+            border: 1px solid #334155;
+            border-radius: 1rem;
+            padding: 0.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .mount-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mount-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            margin-right: 0.25rem;
+        }
+
+        .btn-mode {
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .btn-mode-series-active {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: 1px solid #60a5fa;
+        }
+
+        .btn-mode-parallel-active {
+            background-color: #9333ea;
+            color: #ffffff;
+            border: 1px solid #c084fc;
+        }
+
+        .btn-mode-inactive {
+            background-color: #334155;
+            color: #cbd5e1;
+            border: 1px solid #475569;
+        }
+
+        .btn-mode-inactive:hover {
+            background-color: #475569;
+        }
+
+        .flow-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .flow-label-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #94a3b8;
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .flow-label-text {
+                display: inline;
+            }
+        }
+
+        .btn-flow {
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.5rem;
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #22d3ee;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            transition: background-color 0.15s;
+        }
+
+        .btn-flow:hover {
+            background-color: #020617;
+        }
+
+        /* Estilo de mesa de laboratorio / cuadrícula */
+        .lab-board {
+            position: relative;
+            flex: 1;
+            min-height: 380px;
+            background-color: #1e293b;
+            background-image: 
+                radial-gradient(#334155 1.5px, transparent 1.5px),
+                radial-gradient(#334155 1.5px, #1e293b 1.5px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.6), 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border-radius: 1rem;
+            border: 2px solid #334155;
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .lab-board {
+                min-height: 460px;
+            }
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: manipulation;
+        }
+
+        .canvas-overlay {
+            position: absolute;
+            bottom: 0.75rem;
+            left: 0.75rem;
+            right: 0.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            pointer-events: none;
+        }
+
+        .help-badge {
+            background-color: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.75rem;
+            font-size: 0.75rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @keyframes ping {
+            75%, 100% {
+                transform: scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        .ping-dot {
+            display: inline-block;
+            width: 0.625rem;
+            height: 0.625rem;
+            border-radius: 9999px;
+            background-color: #34d399;
+            animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        .voltage-badge {
+            background-color: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #fbbf24;
+        }
+
+        /* Botonera rápida inferior */
+        .bottom-controls {
+            background-color: rgba(30, 41, 59, 0.9);
+            border: 1px solid #334155;
+            border-radius: 1rem;
+            padding: 0.75rem;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.625rem;
+        }
+
+        @media (min-width: 640px) {
+            .bottom-controls {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .btn-action {
+            padding: 0.625rem 0.75rem;
+            border-radius: 0.75rem;
+            background-color: #334155;
+            border: 1px solid #475569;
+            color: #f8fafc;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .btn-action {
+                font-size: 0.875rem;
+            }
+        }
+
+        .btn-action:hover {
+            background-color: #475569;
+        }
+
+        .btn-action-missing {
+            border-color: rgba(245, 158, 11, 0.75) !important;
+        }
+
+        .status-dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+
+        .dot-on {
+            background-color: #34d399;
+            box-shadow: 0 0 8px #34d399;
+        }
+
+        .dot-off {
+            background-color: #f43f5e;
+        }
+
+        /* Tarjeta del RETO */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(234, 179, 8, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(234, 179, 8, 0.5); }
+        }
+
+        .challenge-card {
+            animation: pulseGlow 3s infinite;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid rgba(245, 158, 11, 0.7);
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .challenge-card {
+                padding: 1.25rem;
+            }
+        }
+
+        .challenge-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .challenge-tag {
+            padding: 0.125rem 0.625rem;
+            border-radius: 9999px;
+            background-color: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .challenge-score {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #34d399;
+        }
+
+        .challenge-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .challenge-question {
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .challenge-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .option-btn {
+            text-align: left;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            background-color: rgba(30, 41, 59, 0.9);
+            border: 1px solid #475569;
+            font-size: 0.8125rem;
+            color: #e2e8f0;
+            font-weight: 500;
+            transition: background-color 0.15s;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #334155;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-correct {
+            text-align: left;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            background-color: rgba(6, 78, 59, 0.6);
+            border: 2px solid #34d399;
+            font-size: 0.8125rem;
+            color: #d1fae5;
+            font-weight: 600;
+        }
+
+        .option-wrong {
+            text-align: left;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            background-color: rgba(136, 19, 55, 0.6);
+            border: 2px solid #fb7185;
+            font-size: 0.8125rem;
+            color: #ffe4e6;
+            font-weight: 600;
+        }
+
+        .feedback-box {
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            font-size: 0.8125rem;
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+
+        .feedback-correct {
+            background-color: rgba(2, 44, 34, 0.85);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #a7f3d0;
+        }
+
+        .feedback-wrong {
+            background-color: rgba(76, 5, 25, 0.85);
+            border: 1px solid rgba(244, 63, 94, 0.5);
+            color: #fecdd3;
+        }
+
+        .challenge-footer {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-next {
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            background-color: #059669;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.8125rem;
+        }
+
+        .btn-next:hover {
+            background-color: #10b981;
+        }
+
+        .btn-restart {
+            width: 100%;
+            padding: 0.625rem 1rem;
+            border-radius: 0.75rem;
+            background-color: #f59e0b;
+            color: #020617;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .btn-restart:hover {
+            background-color: #fbbf24;
+        }
+
+        /* Panel de Datos del Circuito */
+        .analysis-card {
+            background-color: rgba(30, 41, 59, 0.9);
+            border: 1px solid #334155;
+            border-radius: 1rem;
+            padding: 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        @media (min-width: 640px) {
+            .analysis-card {
+                padding: 1.25rem;
+            }
+        }
+
+        .analysis-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meters-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .meter-box {
+            background-color: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+        }
+
+        .meter-label {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-bottom: 0.25rem;
+        }
+
+        .meter-values {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.25rem;
+        }
+
+        .meter-status {
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .text-slate { color: #cbd5e1; }
+        .text-muted { color: #94a3b8; }
+        .text-rose  { color: #fb7185; }
+        .text-amber-bright { color: #fde047; }
+        .text-amber-med    { color: #fbbf24; }
+
+        .meter-volt {
+            font-size: 0.75rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            background-color: #1e293b;
+            color: #fbbf24;
+        }
+
+        .progress-track {
+            width: 100%;
+            background-color: #1e293b;
+            height: 0.5rem;
+            border-radius: 9999px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background-color: #fbbf24;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .explanation-box {
+            background-color: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(51, 65, 85, 0.7);
+            border-radius: 0.75rem;
+            padding: 0.875rem;
+        }
+
+        .explanation-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #22d3ee;
+            margin-bottom: 0.375rem;
+        }
+
+        .explanation-text {
+            font-size: 0.8125rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .legend-footer {
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(51, 65, 85, 0.7);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .legend-dot-red {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 9999px;
+            background-color: #ef4444;
+            display: inline-block;
+        }
+
+        .legend-dot-cyan {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 9999px;
+            background-color: #22d3ee;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecera -->
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-icon">⚡</div>
+                <div>
+                    <h1 class="brand-title">Taller de Electricidad</h1>
+                    <p class="brand-subtitle">Física y Química · 2.º de ESO · Circuitos Serie y Paralelo</p>
+                </div>
+            </div>
+
+            <!-- Selector de modo y sonidos -->
+            <div class="header-actions">
+                <button id="btn-sound" class="btn-sound" title="Activar/Desactivar sonido">
+                    🔊
+                </button>
+                <button id="btn-challenge-toggle" class="btn-game btn-challenge-header">
+                    <span>🎯</span>
+                    <span>Reto: ¿Qué pasa si quito una bombilla?</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main>
+        
+        <!-- Columna Izquierda: Pizarra Interactiva del Circuito -->
+        <div class="col-left">
+            
+            <!-- Barra de controles superiores del montaje -->
+            <div class="top-controls">
+                <div class="mount-group">
+                    <span class="mount-label">Montaje:</span>
+                    <button id="btn-series" class="btn-game btn-mode btn-mode-series-active">
+                        🔗 En Serie
+                    </button>
+                    <button id="btn-parallel" class="btn-game btn-mode btn-mode-inactive">
+                        🔀 En Paralelo
+                    </button>
+                </div>
+
+                <!-- Control de sentido de corriente (Convencional vs Electrones) -->
+                <div class="flow-group">
+                    <span class="flow-label-text">Sentido:</span>
+                    <button id="btn-flow-dir" class="btn-flow">
+                        <span id="flow-icon">🔴</span>
+                        <span id="flow-label">Convencional (+ a -)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lienzo del Circuito -->
+            <div class="lab-board">
+                <canvas id="circuitCanvas"></canvas>
+
+                <!-- Etiqueta flotante de ayuda en el lienzo -->
+                <div class="canvas-overlay">
+                    <div class="help-badge">
+                        <span class="ping-dot"></span>
+                        <span>Haz clic en los <strong>interruptores</strong> o en las <strong>bombillas</strong> directamente en el esquema.</span>
+                    </div>
+                    <div id="voltage-badge" class="voltage-badge">
+                        Pila: 9 V
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botonera rápida inferior (ideal para pantalla táctil del aula) -->
+            <div class="bottom-controls">
+                <button id="btn-toggle-sw1" class="btn-game btn-action">
+                    <span id="sw1-dot" class="status-dot dot-off"></span>
+                    <span>Interruptor General</span>
+                </button>
+                
+                <button id="btn-toggle-sw2" class="btn-game btn-action hidden">
+                    <span id="sw2-dot" class="status-dot dot-on"></span>
+                    <span>Interruptor Rama 2</span>
+                </button>
+
+                <button id="btn-bulb1" class="btn-game btn-action">
+                    <span>💡</span>
+                    <span id="bulb1-btn-text">Quitar Bombilla 1</span>
+                </button>
+
+                <button id="btn-bulb2" class="btn-game btn-action">
+                    <span>💡</span>
+                    <span id="bulb2-btn-text">Quitar Bombilla 2</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Panel de Explicación Física y Reto Interactivo -->
+        <div class="col-right">
+            
+            <!-- Tarjeta del RETO -->
+            <div id="challenge-panel" class="challenge-card">
+                <div class="challenge-header">
+                    <span class="challenge-tag">Reto de Laboratorio</span>
+                    <span id="challenge-score" class="challenge-score">Puntos: 0 / 2</span>
+                </div>
+                
+                <h2 class="challenge-title" id="challenge-title">
+                    ¿Qué pasa si quito una bombilla?
+                </h2>
+                
+                <p class="challenge-question" id="challenge-question">
+                    Tienes el circuito montado <strong>EN SERIE</strong> con las dos bombillas encendidas. Si desenroscas y quitas la <strong>Bombilla 1</strong>, ¿qué ocurrirá con la Bombilla 2?
+                </p>
+
+                <!-- Opciones de respuesta del reto -->
+                <div id="challenge-options" class="challenge-options"></div>
+
+                <!-- Feedback del reto -->
+                <div id="challenge-feedback" class="feedback-box hidden"></div>
+
+                <!-- Botón siguiente fase del reto -->
+                <div class="challenge-footer">
+                    <button id="btn-next-challenge" class="hidden btn-game btn-next">
+                        Probar ahora en Paralelo ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel de Datos del Circuito en Tiempo Real -->
+            <div class="analysis-card">
+                <div>
+                    <h3 class="analysis-title">
+                        <span>📊</span>
+                        <span>Análisis del Circuito Actual</span>
+                    </h3>
+
+                    <!-- Medidores visuales -->
+                    <div class="meters-grid">
+                        <div class="meter-box">
+                            <div class="meter-label">Bombilla 1</div>
+                            <div class="meter-values">
+                                <span id="stat-b1-status" class="meter-status text-slate">Apagada</span>
+                                <span id="stat-b1-volt" class="meter-volt">0 V</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="bar-b1-bright" class="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="meter-box">
+                            <div class="meter-label">Bombilla 2</div>
+                            <div class="meter-values">
+                                <span id="stat-b2-status" class="meter-status text-slate">Apagada</span>
+                                <span id="stat-b2-volt" class="meter-volt">0 V</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="bar-b2-bright" class="progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Explicación didáctica adaptada al estado actual -->
+                    <div class="explanation-box">
+                        <h4 class="explanation-title">
+                            💡 ¿Por qué ocurre esto?
+                        </h4>
+                        <p id="physics-explanation" class="explanation-text">
+                            El interruptor está abierto. El circuito está interrumpido y las cargas eléctricas no pueden circular desde la pila.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Leyenda de símbolos -->
+                <div class="legend-footer">
+                    <div class="legend-item">
+                        <span class="legend-dot-red"></span>
+                        <span>Corriente convencional (+ a -)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot-cyan"></span>
+                        <span>Electrones (- a +)</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        /**
+         * SIMULADOR EDUCATIVO DE CIRCUITOS ELÉCTRICOS - 2.º ESO (VERSIÓN OFFLINE)
+         * 100% autocontenido, sin dependencias externas ni conexión a internet.
+         */
+
+        // --- SISTEMA DE SONIDO SINTETIZADO (Web Audio API) ---
+        class SoundFX {
+            constructor() {
+                this.enabled = true;
+                this.ctx = null;
+            }
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+            }
+            playSwitch(isClosed) {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(isClosed ? 520 : 320, this.ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(isClosed ? 780 : 180, this.ctx.currentTime + 0.06);
+                    gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.06);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 0.07);
+                } catch (e) {}
+            }
+            playPop() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(300, this.ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(600, this.ctx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.1);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 0.11);
+                } catch (e) {}
+            }
+            playSuccess() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                try {
+                    const notes = [523.25, 659.25, 783.99];
+                    notes.forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, this.ctx.currentTime + idx * 0.09);
+                        gain.gain.setValueAtTime(0.12, this.ctx.currentTime + idx * 0.09);
+                        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + idx * 0.09 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(this.ctx.currentTime + idx * 0.09);
+                        osc.stop(this.ctx.currentTime + idx * 0.09 + 0.26);
+                    });
+                } catch (e) {}
+            }
+        }
+        const sfx = new SoundFX();
+
+        // --- ESTADO GLOBAL DEL CIRCUITO ---
+        const state = {
+            mode: 'series',          // 'series' | 'parallel'
+            sw1Closed: false,        // Interruptor general
+            sw2Closed: true,         // Interruptor rama 2 (paralelo)
+            bulb1Present: true,
+            bulb2Present: true,
+            electronFlow: false,     // false = Convencional (+ a -), true = Electrones (- a +)
+            voltage: 9,
+            
+            b1Brightness: 0,
+            b2Brightness: 0,
+            b1Voltage: 0,
+            b2Voltage: 0,
+            currentMain: 0,
+            currentBranch1: 0,
+            currentBranch2: 0,
+
+            dashOffset: 0,
+            hitboxes: []
+        };
+
+        // --- ESTADO DEL RETO EDUCATIVO ---
+        const challengeState = {
+            step: 0,
+            score: 0,
+            answeredStep0: false,
+            answeredStep1: false
+        };
+
+        const challenges = [
+            {
+                step: 0,
+                title: "Reto 1/2: Circuito en Serie",
+                question: "Monta el circuito <strong>EN SERIE</strong> y cierra el interruptor para encender las dos bombillas. Si ahora quitas la <strong>Bombilla 1</strong>, ¿qué le pasará a la Bombilla 2?",
+                options: [
+                    { text: "A) Brillará el doble porque recibe toda la energía de la pila.", correct: false },
+                    { text: "B) Se apagará por completo porque se interrumpe el único camino de la corriente.", correct: true },
+                    { text: "C) Seguirá brillando exactamente igual que antes.", correct: false }
+                ],
+                explanationCorrect: "¡Exacto! En un circuito en serie solo hay un camino para la corriente. Al quitar una bombilla, el circuito queda abierto (como un puente roto) y la corriente deja de circular por todo el circuito. ¡Pruébalo haciendo clic en la Bombilla 1!",
+                explanationWrong: "No exactamente. Fíjate en los cables: en serie solo existe un único camino cerrado. Si quitas una bombilla, el camino se corta y los electrones no pueden pasar hacia la segunda bombilla. ¡Haz clic en la Bombilla 1 para comprobarlo!"
+            },
+            {
+                step: 1,
+                title: "Reto 2/2: Circuito en Paralelo",
+                question: "Ahora cambia al montaje <strong>EN PARALELO</strong> y enciende las bombillas. Si quitas la <strong>Bombilla 1</strong>, ¿qué pasará con la Bombilla 2?",
+                options: [
+                    { text: "A) Seguirá encendida con el mismo brillo porque tiene su propio camino independiente.", correct: true },
+                    { text: "B) Se apagará igual que pasaba en el circuito en serie.", correct: false },
+                    { text: "C) Parpadeará rápidamente porque sobra voltaje.", correct: false }
+                ],
+                explanationCorrect: "¡Muy bien! En paralelo cada bombilla está conectada en una rama independiente directamente a los bornes de la pila (9 V). Si quitas una, la corriente sigue circulando sin problemas por la otra rama. Por eso las luces de tu casa están en paralelo.",
+                explanationWrong: "¡Casi! Observa que en paralelo la corriente se divide en dos caminos distintos. Aunque cortes el camino de la Bombilla 1, el camino de la Bombilla 2 sigue cerrado y conectado a los 9 V de la pila. ¡Compruébalo quitando la Bombilla 1!"
+            }
+        ];
+
+        // --- REFERENCIAS AL DOM ---
+        const canvas = document.getElementById('circuitCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const btnSeries = document.getElementById('btn-series');
+        const btnParallel = document.getElementById('btn-parallel');
+        const btnFlowDir = document.getElementById('btn-flow-dir');
+        const flowIcon = document.getElementById('flow-icon');
+        const flowLabel = document.getElementById('flow-label');
+        const btnToggleSw1 = document.getElementById('btn-toggle-sw1');
+        const btnToggleSw2 = document.getElementById('btn-toggle-sw2');
+        const btnBulb1 = document.getElementById('btn-bulb1');
+        const btnBulb2 = document.getElementById('btn-bulb2');
+        const btnSound = document.getElementById('btn-sound');
+        const btnChallengeToggle = document.getElementById('btn-challenge-toggle');
+
+        const statB1Status = document.getElementById('stat-b1-status');
+        const statB1Volt = document.getElementById('stat-b1-volt');
+        const barB1Bright = document.getElementById('bar-b1-bright');
+        const statB2Status = document.getElementById('stat-b2-status');
+        const statB2Volt = document.getElementById('stat-b2-volt');
+        const barB2Bright = document.getElementById('bar-b2-bright');
+        const physicsExplanation = document.getElementById('physics-explanation');
+
+        // --- CÁLCULO DE FÍSICA DEL CIRCUITO ---
+        function updatePhysics() {
+            if (state.mode === 'series') {
+                if (state.sw1Closed && state.bulb1Present && state.bulb2Present) {
+                    state.b1Brightness = 0.45;
+                    state.b2Brightness = 0.45;
+                    state.b1Voltage = 4.5;
+                    state.b2Voltage = 4.5;
+                    state.currentMain = 0.5;
+                    state.currentBranch1 = 0.5;
+                    state.currentBranch2 = 0.5;
+                } else {
+                    state.b1Brightness = 0;
+                    state.b2Brightness = 0;
+                    state.b1Voltage = 0;
+                    state.b2Voltage = 0;
+                    state.currentMain = 0;
+                    state.currentBranch1 = 0;
+                    state.currentBranch2 = 0;
+                }
+            } else {
+                if (state.sw1Closed && state.bulb1Present) {
+                    state.b1Brightness = 1.0;
+                    state.b1Voltage = 9.0;
+                    state.currentBranch1 = 1.0;
+                } else {
+                    state.b1Brightness = 0;
+                    state.b1Voltage = 0;
+                    state.currentBranch1 = 0;
+                }
+
+                if (state.sw1Closed && state.sw2Closed && state.bulb2Present) {
+                    state.b2Brightness = 1.0;
+                    state.b2Voltage = 9.0;
+                    state.currentBranch2 = 1.0;
+                } else {
+                    state.b2Brightness = 0;
+                    state.b2Voltage = 0;
+                    state.currentBranch2 = 0;
+                }
+
+                state.currentMain = state.currentBranch1 + state.currentBranch2;
+            }
+
+            updateUI();
+        }
+
+        // --- ACTUALIZACIÓN DE TEXTOS Y BOTONES ---
+        function updateUI() {
+            if (state.mode === 'series') {
+                btnSeries.className = "btn-game btn-mode btn-mode-series-active";
+                btnParallel.className = "btn-game btn-mode btn-mode-inactive";
+                btnToggleSw2.classList.add('hidden');
+            } else {
+                btnParallel.className = "btn-game btn-mode btn-mode-parallel-active";
+                btnSeries.className = "btn-game btn-mode btn-mode-inactive";
+                btnToggleSw2.classList.remove('hidden');
+            }
+
+            const sw1Dot = document.getElementById('sw1-dot');
+            sw1Dot.className = `status-dot ${state.sw1Closed ? 'dot-on' : 'dot-off'}`;
+            
+            const sw2Dot = document.getElementById('sw2-dot');
+            sw2Dot.className = `status-dot ${state.sw2Closed ? 'dot-on' : 'dot-off'}`;
+
+            document.getElementById('bulb1-btn-text').textContent = state.bulb1Present ? "Quitar Bombilla 1" : "Poner Bombilla 1";
+            btnBulb1.classList.toggle('btn-action-missing', !state.bulb1Present);
+
+            document.getElementById('bulb2-btn-text').textContent = state.bulb2Present ? "Quitar Bombilla 2" : "Poner Bombilla 2";
+            btnBulb2.classList.toggle('btn-action-missing', !state.bulb2Present);
+
+            // Medidores Bombilla 1
+            if (!state.bulb1Present) {
+                statB1Status.textContent = "Quitada";
+                statB1Status.className = "meter-status text-rose";
+            } else if (state.b1Brightness > 0.8) {
+                statB1Status.textContent = "Brillo Alto";
+                statB1Status.className = "meter-status text-amber-bright";
+            } else if (state.b1Brightness > 0) {
+                statB1Status.textContent = "Brillo Medio";
+                statB1Status.className = "meter-status text-amber-med";
+            } else {
+                statB1Status.textContent = "Apagada";
+                statB1Status.className = "meter-status text-muted";
+            }
+            statB1Volt.textContent = `${state.b1Voltage.toFixed(1)} V`;
+            barB1Bright.style.width = `${state.b1Brightness * 100}%`;
+
+            // Medidores Bombilla 2
+            if (!state.bulb2Present) {
+                statB2Status.textContent = "Quitada";
+                statB2Status.className = "meter-status text-rose";
+            } else if (state.b2Brightness > 0.8) {
+                statB2Status.textContent = "Brillo Alto";
+                statB2Status.className = "meter-status text-amber-bright";
+            } else if (state.b2Brightness > 0) {
+                statB2Status.textContent = "Brillo Medio";
+                statB2Status.className = "meter-status text-amber-med";
+            } else {
+                statB2Status.textContent = "Apagada";
+                statB2Status.className = "meter-status text-muted";
+            }
+            statB2Volt.textContent = `${state.b2Voltage.toFixed(1)} V`;
+            barB2Bright.style.width = `${state.b2Brightness * 100}%`;
+
+            // Explicación física dinámica
+            if (!state.sw1Closed) {
+                physicsExplanation.innerHTML = "El <strong>interruptor general está abierto</strong>. El circuito está interrumpido y las cargas no pueden circular desde la pila.";
+            } else if (state.mode === 'series') {
+                if (!state.bulb1Present || !state.bulb2Present) {
+                    physicsExplanation.innerHTML = "⚠️ <strong>¡Circuito abierto!</strong> En un montaje <strong>en serie</strong> solo hay un camino. Al quitar una bombilla, se corta el paso y la otra bombilla también se apaga.";
+                } else {
+                    physicsExplanation.innerHTML = "🔗 <strong>Montaje en Serie:</strong> La corriente atraviesa una bombilla detrás de otra. Los <strong>9 V</strong> de la pila se reparten entre las dos (<strong>4,5 V</strong> cada una), por eso lucen con <strong>brillo medio</strong>.";
+                }
+            } else {
+                if (!state.bulb1Present && !state.bulb2Present) {
+                    physicsExplanation.innerHTML = "Has quitado ambas bombillas. No hay ningún camino cerrado por donde pueda pasar la corriente.";
+                } else if (!state.bulb1Present || !state.bulb2Present) {
+                    const activeNum = state.bulb1Present ? "1" : "2";
+                    const missingNum = state.bulb1Present ? "2" : "1";
+                    physicsExplanation.innerHTML = `✅ <strong>¡Independencia en paralelo!</strong> Aunque has quitado la Bombilla ${missingNum}, la <strong>Bombilla ${activeNum} sigue encendida</strong> con brillo máximo porque tiene su propio camino cerrado conectado a los 9 V.`;
+                } else if (!state.sw2Closed) {
+                    physicsExplanation.innerHTML = "El interruptor de la rama 2 está abierto, por lo que la Bombilla 2 está apagada, pero la <strong>Bombilla 1 sigue luciendo</strong> al máximo.";
+                } else {
+                    physicsExplanation.innerHTML = "🔀 <strong>Montaje en Paralelo:</strong> La corriente se divide en dos caminos independientes. Cada bombilla recibe los <strong>9 V completos</strong> de la pila, luciendo con <strong>brillo máximo</strong> (¡aunque la pila se gastará antes!).";
+                }
+            }
+        }
+
+        // --- RENDERIZADO DEL CIRCUITO EN CANVAS ---
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = container.clientWidth * dpr;
+            canvas.height = container.clientHeight * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        // Helper compatible con navegadores antiguos para rectángulos redondeados
+        function drawRoundRect(ctx, x, y, w, h, r) {
+            if (typeof r === 'number') {
+                r = [r, r, r, r];
+            }
+            ctx.beginPath();
+            ctx.moveTo(x + r[0], y);
+            ctx.lineTo(x + w - r[1], y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r[1]);
+            ctx.lineTo(x + w, y + h - r[2]);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r[2], y + h);
+            ctx.lineTo(x + r[3], y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r[3]);
+            ctx.lineTo(x, y + r[0]);
+            ctx.quadraticCurveTo(x, y, x + r[0], y);
+            ctx.closePath();
+        }
+
+        function drawWireSegment(points, currentIntensity) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 10;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.strokeStyle = currentIntensity > 0 ? '#94a3b8' : '#475569';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            if (currentIntensity > 0) {
+                const spacing = 28;
+                const direction = state.electronFlow ? -1 : 1;
+                const offset = (state.dashOffset * direction) % spacing;
+
+                ctx.fillStyle = state.electronFlow ? '#22d3ee' : '#ef4444';
+                ctx.shadowColor = state.electronFlow ? '#22d3ee' : '#ef4444';
+                ctx.shadowBlur = 8;
+
+                let accumulatedDist = 0;
+                for (let i = 0; i < points.length - 1; i++) {
+                    const p1 = points[i];
+                    const p2 = points[i + 1];
+                    const dx = p2.x - p1.x;
+                    const dy = p2.y - p1.y;
+                    const segLen = Math.hypot(dx, dy);
+                    if (segLen === 0) continue;
+
+                    const ux = dx / segLen;
+                    const uy = dy / segLen;
+
+                    let startDist = (spacing - ((accumulatedDist - offset) % spacing)) % spacing;
+                    if (startDist < 0) startDist += spacing;
+
+                    for (let d = startDist; d < segLen; d += spacing) {
+                        const px = p1.x + ux * d;
+                        const py = p1.y + uy * d;
+                        ctx.beginPath();
+                        ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    accumulatedDist += segLen;
+                }
+            }
+            ctx.restore();
+        }
+
+        function drawBattery(x, y) {
+            ctx.save();
+            const w = 44;
+            const h = 84;
+
+            ctx.fillStyle = 'rgba(0,0,0,0.4)';
+            drawRoundRect(ctx, x - w/2 + 4, y - h/2 + 4, w, h, 8);
+            ctx.fill();
+
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            drawRoundRect(ctx, x - w/2, y - h/2, w, h, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#dc2626';
+            drawRoundRect(ctx, x - w/2, y - h/2, w, h * 0.38, [8, 8, 0, 0]);
+            ctx.fill();
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(x - 10, y - h/2 - 7, 20, 7);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 18px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('+', x, y - h/2 + 16);
+            ctx.fillText('−', x, y + h/2 - 18);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 12px system-ui, sans-serif';
+            ctx.fillText('9 V', x, y + 4);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 12px system-ui, sans-serif';
+            ctx.fillText('PILA', x, y + h/2 + 18);
+            ctx.restore();
+        }
+
+        function drawSwitch(x, y, isClosed, label, id) {
+            ctx.save();
+            const span = 54;
+            const leftX = x - span / 2;
+            const rightX = x + span / 2;
+
+            state.hitboxes.push({
+                id: id,
+                x: x - 40,
+                y: y - 35,
+                w: 80,
+                h: 65
+            });
+
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+            ctx.strokeStyle = isClosed ? 'rgba(52, 211, 153, 0.4)' : 'rgba(244, 63, 94, 0.4)';
+            ctx.lineWidth = 1.5;
+            drawRoundRect(ctx, x - 38, y - 28, 76, 52, 10);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.beginPath();
+            ctx.arc(leftX, y, 6, 0, Math.PI * 2);
+            ctx.arc(rightX, y, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(leftX, y);
+            if (isClosed) {
+                ctx.lineTo(rightX, y);
+                ctx.strokeStyle = '#34d399';
+            } else {
+                ctx.lineTo(rightX - 6, y - 22);
+                ctx.strokeStyle = '#fb7185';
+            }
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            ctx.fillStyle = isClosed ? '#10b981' : '#e11d48';
+            ctx.beginPath();
+            if (isClosed) {
+                ctx.arc(rightX - 10, y - 4, 4, 0, Math.PI * 2);
+            } else {
+                ctx.arc(rightX - 6, y - 22, 5, 0, Math.PI * 2);
+            }
+            ctx.fill();
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '600 11px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, x, y + 18);
+
+            ctx.restore();
+        }
+
+        function drawBulb(x, y, isPresent, brightness, label, id) {
+            ctx.save();
+
+            state.hitboxes.push({
+                id: id,
+                x: x - 38,
+                y: y - 45,
+                w: 76,
+                h: 85
+            });
+
+            ctx.fillStyle = '#475569';
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 2;
+            drawRoundRect(ctx, x - 14, y - 4, 28, 18, 4);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.beginPath();
+            ctx.arc(x - 24, y, 5, 0, Math.PI * 2);
+            ctx.arc(x + 24, y, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (!isPresent) {
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = '#f43f5e';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(x, y - 24, 20, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#fda4af';
+                ctx.font = 'bold 11px system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('QUITADA', x, y - 22);
+                ctx.font = '10px system-ui, sans-serif';
+                ctx.fillText('(Clic para poner)', x, y + 28);
+                ctx.restore();
+                return;
+            }
+
+            if (brightness > 0) {
+                const glowRadius = 35 + brightness * 45;
+                const grad = ctx.createRadialGradient(x, y - 24, 5, x, y - 24, glowRadius);
+                grad.addColorStop(0, `rgba(254, 240, 138, ${0.85 * brightness})`);
+                grad.addColorStop(0.5, `rgba(250, 204, 21, ${0.45 * brightness})`);
+                grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(x, y - 24, glowRadius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.beginPath();
+            ctx.arc(x, y - 24, 20, Math.PI * 0.78, Math.PI * 2.22);
+            ctx.lineTo(x + 11, y - 4);
+            ctx.lineTo(x - 11, y - 4);
+            ctx.closePath();
+
+            if (brightness > 0) {
+                ctx.fillStyle = brightness > 0.8 ? '#fef08a' : '#fde047';
+                ctx.strokeStyle = '#facc15';
+            } else {
+                ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+                ctx.strokeStyle = '#94a3b8';
+            }
+            ctx.lineWidth = 2;
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x - 6, y - 5);
+            ctx.lineTo(x - 6, y - 20);
+            ctx.lineTo(x - 3, y - 25);
+            ctx.lineTo(x, y - 20);
+            ctx.lineTo(x + 3, y - 25);
+            ctx.lineTo(x + 6, y - 20);
+            ctx.lineTo(x + 6, y - 5);
+            ctx.strokeStyle = brightness > 0 ? '#ffffff' : '#64748b';
+            ctx.lineWidth = brightness > 0 ? 2.5 : 1.5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 12px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, x, y + 28);
+
+            ctx.restore();
+        }
+
+        function render() {
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            ctx.clearRect(0, 0, width, height);
+            state.hitboxes = [];
+
+            const maxCurr = Math.max(state.currentMain, state.currentBranch1, state.currentBranch2);
+            if (maxCurr > 0) {
+                state.dashOffset += 1.4 * Math.min(maxCurr, 1.4);
+            }
+
+            const leftX = Math.max(70, width * 0.16);
+            const rightX = Math.min(width - 70, width * 0.84);
+            const topY = Math.max(75, height * 0.22);
+            const bottomY = Math.min(height - 65, height * 0.78);
+            const midY = (topY + bottomY) / 2;
+
+            if (state.mode === 'series') {
+                const swX = leftX + (rightX - leftX) * 0.35;
+                const b1X = leftX + (rightX - leftX) * 0.72;
+                const b2X = leftX + (rightX - leftX) * 0.50;
+
+                drawWireSegment([
+                    { x: leftX, y: midY - 42 },
+                    { x: leftX, y: topY },
+                    { x: swX - 27, y: topY }
+                ], state.currentMain);
+
+                drawWireSegment([
+                    { x: swX + 27, y: topY },
+                    { x: b1X - 24, y: topY }
+                ], state.currentMain);
+
+                drawWireSegment([
+                    { x: b1X + 24, y: topY },
+                    { x: rightX, y: topY },
+                    { x: rightX, y: bottomY },
+                    { x: b2X + 24, y: bottomY }
+                ], state.currentMain);
+
+                drawWireSegment([
+                    { x: b2X - 24, y: bottomY },
+                    { x: leftX, y: bottomY },
+                    { x: leftX, y: midY + 42 }
+                ], state.currentMain);
+
+                drawBattery(leftX, midY);
+                drawSwitch(swX, topY, state.sw1Closed, 'Interruptor', 'sw1');
+                drawBulb(b1X, topY, state.bulb1Present, state.b1Brightness, 'Bombilla 1', 'bulb1');
+                drawBulb(b2X, bottomY, state.bulb2Present, state.b2Brightness, 'Bombilla 2', 'bulb2');
+
+            } else {
+                const sw1X = leftX + (rightX - leftX) * 0.25;
+                const nodeSplitX = leftX + (rightX - leftX) * 0.46;
+                const branch1Y = topY;
+                const branch2Y = midY + 15;
+                const b1X = nodeSplitX + (rightX - nodeSplitX) * 0.55;
+                const sw2X = nodeSplitX + (rightX - nodeSplitX) * 0.28;
+                const b2X = nodeSplitX + (rightX - nodeSplitX) * 0.72;
+
+                drawWireSegment([
+                    { x: leftX, y: midY - 42 },
+                    { x: leftX, y: branch1Y },
+                    { x: sw1X - 27, y: branch1Y }
+                ], state.currentMain);
+
+                drawWireSegment([
+                    { x: sw1X + 27, y: branch1Y },
+                    { x: nodeSplitX, y: branch1Y }
+                ], state.currentMain);
+
+                drawWireSegment([
+                    { x: nodeSplitX, y: branch1Y },
+                    { x: b1X - 24, y: branch1Y }
+                ], state.currentBranch1);
+
+                drawWireSegment([
+                    { x: b1X + 24, y: branch1Y },
+                    { x: rightX, y: branch1Y },
+                    { x: rightX, y: branch2Y }
+                ], state.currentBranch1);
+
+                drawWireSegment([
+                    { x: nodeSplitX, y: branch1Y },
+                    { x: nodeSplitX, y: branch2Y },
+                    { x: sw2X - 27, y: branch2Y }
+                ], state.currentBranch2);
+
+                drawWireSegment([
+                    { x: sw2X + 27, y: branch2Y },
+                    { x: b2X - 24, y: branch2Y }
+                ], state.currentBranch2);
+
+                drawWireSegment([
+                    { x: b2X + 24, y: branch2Y },
+                    { x: rightX, y: branch2Y }
+                ], state.currentBranch2);
+
+                drawWireSegment([
+                    { x: rightX, y: branch2Y },
+                    { x: rightX, y: bottomY },
+                    { x: leftX, y: bottomY },
+                    { x: leftX, y: midY + 42 }
+                ], state.currentMain);
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.beginPath();
+                ctx.arc(nodeSplitX, branch1Y, 6, 0, Math.PI * 2);
+                ctx.arc(rightX, branch2Y, 6, 0, Math.PI * 2);
+                ctx.fill();
+
+                drawBattery(leftX, midY);
+                drawSwitch(sw1X, branch1Y, state.sw1Closed, 'Int. General', 'sw1');
+                drawBulb(b1X, branch1Y, state.bulb1Present, state.b1Brightness, 'Bombilla 1', 'bulb1');
+                drawSwitch(sw2X, branch2Y, state.sw2Closed, 'Int. Rama 2', 'sw2');
+                drawBulb(b2X, branch2Y, state.bulb2Present, state.b2Brightness, 'Bombilla 2', 'bulb2');
+            }
+
+            requestAnimationFrame(render);
+        }
+
+        // --- INTERACCIÓN CON EL CANVAS ---
+        function handleCanvasPointer(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            for (const box of state.hitboxes) {
+                if (x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h) {
+                    if (box.id === 'sw1') {
+                        state.sw1Closed = !state.sw1Closed;
+                        sfx.playSwitch(state.sw1Closed);
+                    } else if (box.id === 'sw2') {
+                        state.sw2Closed = !state.sw2Closed;
+                        sfx.playSwitch(state.sw2Closed);
+                    } else if (box.id === 'bulb1') {
+                        state.bulb1Present = !state.bulb1Present;
+                        sfx.playPop();
+                    } else if (box.id === 'bulb2') {
+                        state.bulb2Present = !state.bulb2Present;
+                        sfx.playPop();
+                    }
+                    updatePhysics();
+                    break;
+                }
+            }
+        }
+
+        canvas.addEventListener('click', handleCanvasPointer);
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const hovering = state.hitboxes.some(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
+            canvas.style.cursor = hovering ? 'pointer' : 'default';
+        });
+
+        // --- EVENTOS DE BOTONES ---
+        btnSeries.addEventListener('click', () => {
+            state.mode = 'series';
+            state.bulb1Present = true;
+            state.bulb2Present = true;
+            sfx.playSwitch(true);
+            updatePhysics();
+        });
+
+        btnParallel.addEventListener('click', () => {
+            state.mode = 'parallel';
+            state.bulb1Present = true;
+            state.bulb2Present = true;
+            state.sw2Closed = true;
+            sfx.playSwitch(true);
+            updatePhysics();
+        });
+
+        btnFlowDir.addEventListener('click', () => {
+            state.electronFlow = !state.electronFlow;
+            if (state.electronFlow) {
+                flowIcon.textContent = '🔵';
+                flowLabel.textContent = 'Electrones (- a +)';
+            } else {
+                flowIcon.textContent = '🔴';
+                flowLabel.textContent = 'Convencional (+ a -)';
+            }
+            sfx.playPop();
+        });
+
+        btnToggleSw1.addEventListener('click', () => {
+            state.sw1Closed = !state.sw1Closed;
+            sfx.playSwitch(state.sw1Closed);
+            updatePhysics();
+        });
+
+        btnToggleSw2.addEventListener('click', () => {
+            state.sw2Closed = !state.sw2Closed;
+            sfx.playSwitch(state.sw2Closed);
+            updatePhysics();
+        });
+
+        btnBulb1.addEventListener('click', () => {
+            state.bulb1Present = !state.bulb1Present;
+            sfx.playPop();
+            updatePhysics();
+        });
+
+        btnBulb2.addEventListener('click', () => {
+            state.bulb2Present = !state.bulb2Present;
+            sfx.playPop();
+            updatePhysics();
+        });
+
+        btnSound.addEventListener('click', () => {
+            sfx.enabled = !sfx.enabled;
+            btnSound.textContent = sfx.enabled ? '🔊' : '🔇';
+        });
+
+        btnChallengeToggle.addEventListener('click', () => {
+            const panel = document.getElementById('challenge-panel');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (challengeState.step === 0) {
+                state.mode = 'series';
+                state.sw1Closed = true;
+                state.bulb1Present = true;
+                state.bulb2Present = true;
+            } else if (challengeState.step === 1) {
+                state.mode = 'parallel';
+                state.sw1Closed = true;
+                state.sw2Closed = true;
+                state.bulb1Present = true;
+                state.bulb2Present = true;
+            }
+            updatePhysics();
+        });
+
+        // --- LÓGICA DEL RETO INTERACTIVO ---
+        function renderChallenge() {
+            const titleEl = document.getElementById('challenge-title');
+            const questionEl = document.getElementById('challenge-question');
+            const optionsEl = document.getElementById('challenge-options');
+            const feedbackEl = document.getElementById('challenge-feedback');
+            const nextBtn = document.getElementById('btn-next-challenge');
+            const scoreEl = document.getElementById('challenge-score');
+
+            scoreEl.textContent = `Puntos: ${challengeState.score} / 2`;
+            feedbackEl.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+
+            if (challengeState.step >= challenges.length) {
+                titleEl.textContent = "🎉 ¡Reto Superado!";
+                questionEl.innerHTML = `Has completado el experimento con <strong>${challengeState.score} de 2 aciertos</strong>. Ya dominas la diferencia clave entre circuitos en serie y en paralelo. ¡Sigue experimentando libremente con los interruptores y bombillas!`;
+                optionsEl.innerHTML = `
+                    <button id="btn-restart-challenge" class="btn-game btn-restart">
+                        🔄 Repetir el Reto
+                    </button>
+                `;
+                document.getElementById('btn-restart-challenge').addEventListener('click', () => {
+                    challengeState.step = 0;
+                    challengeState.score = 0;
+                    challengeState.answeredStep0 = false;
+                    challengeState.answeredStep1 = false;
+                    state.mode = 'series';
+                    state.sw1Closed = true;
+                    state.bulb1Present = true;
+                    state.bulb2Present = true;
+                    updatePhysics();
+                    renderChallenge();
+                });
+                return;
+            }
+
+            const current = challenges[challengeState.step];
+            titleEl.textContent = current.title;
+            questionEl.innerHTML = current.question;
+            optionsEl.innerHTML = '';
+
+            current.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn";
+                btn.innerHTML = opt.text;
+
+                btn.addEventListener('click', () => {
+                    Array.from(optionsEl.children).forEach(b => b.disabled = true);
+
+                    if (opt.correct) {
+                        btn.className = "option-correct";
+                        feedbackEl.className = "feedback-box feedback-correct";
+                        feedbackEl.innerHTML = current.explanationCorrect;
+                        
+                        if (challengeState.step === 0 && !challengeState.answeredStep0) {
+                            challengeState.score++;
+                            challengeState.answeredStep0 = true;
+                        } else if (challengeState.step === 1 && !challengeState.answeredStep1) {
+                            challengeState.score++;
+                            challengeState.answeredStep1 = true;
+                        }
+                        sfx.playSuccess();
+                    } else {
+                        btn.className = "option-wrong";
+                        feedbackEl.className = "feedback-box feedback-wrong";
+                        feedbackEl.innerHTML = current.explanationWrong;
+                        sfx.playSwitch(false);
+                    }
+
+                    state.mode = challengeState.step === 0 ? 'series' : 'parallel';
+                    state.sw1Closed = true;
+                    state.sw2Closed = true;
+                    state.bulb1Present = false;
+                    state.bulb2Present = true;
+                    updatePhysics();
+
+                    scoreEl.textContent = `Puntos: ${challengeState.score} / 2`;
+                    feedbackEl.classList.remove('hidden');
+                    nextBtn.textContent = challengeState.step === 0 ? "Continuar al Reto en Paralelo ➔" : "Finalizar Reto ➔";
+                    nextBtn.classList.remove('hidden');
+                });
+
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        document.getElementById('btn-next-challenge').addEventListener('click', () => {
+            challengeState.step++;
+            if (challengeState.step === 1) {
+                state.mode = 'parallel';
+                state.sw1Closed = true;
+                state.sw2Closed = true;
+                state.bulb1Present = true;
+                state.bulb2Present = true;
+                updatePhysics();
+            }
+            renderChallenge();
+        });
+
+        // --- INICIALIZACIÓN ---
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            updatePhysics();
+            renderChallenge();
+            render();
+        };
+    </script>
+</body>
+</html>
